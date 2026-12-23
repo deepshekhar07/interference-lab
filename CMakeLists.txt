@@ -27,6 +27,7 @@ add_library(optics_core
   src/beam.cpp
   src/image_io.cpp
   src/iris.cpp
+  src/slit.cpp
 )
 target_include_directories(optics_core PUBLIC include)
 target_link_libraries(optics_core PUBLIC ${FFTW_LIB})
