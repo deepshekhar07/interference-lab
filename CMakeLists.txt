@@ -28,6 +28,7 @@ add_library(optics_core
   src/image_io.cpp
   src/iris.cpp
   src/slit.cpp
+  src/thin_lens.cpp
 )
 target_include_directories(optics_core PUBLIC include)
 target_link_libraries(optics_core PUBLIC ${FFTW_LIB})
