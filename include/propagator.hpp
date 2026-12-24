@@ -13,6 +13,7 @@ public:
     Propagator(const Propagator &) = delete;
     Propagator &operator=(const Propagator &) = delete;
 
+    int size() const { return n_; }
     void propagate(Field &field, double z);
 
 private:
