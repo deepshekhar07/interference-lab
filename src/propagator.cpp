@@ -34,6 +34,9 @@ void Propagator::propagate(Field &field, double z)
         H_.assign(static_cast<size_t>(n_) * n_, 0.0);
         const double k = 2.0 * M_PI / lambda;
         const double df = 1.0 / (n_ * dx);
+        // Band limit (Matsushima & Shimobaba, 2009): above this frequency the
+        // phase of H changes faster than the grid can sample, which aliases.
+        const double fLimit = 1.0 / (lambda * std::sqrt(std::pow(2.0 * df * z, 2) + 1.0));
         for (int i = 0; i < n_; ++i)
         {
             // FFTW order: 0 .. N/2-1, -N/2 .. -1
@@ -44,8 +47,9 @@ void Propagator::propagate(Field &field, double z)
                 int fj = (j < n_ / 2) ? j : j - n_;
                 double kx = 2.0 * M_PI * fj * df;
                 double kz2 = k * k - kx * kx - ky * ky;
-                // drop evanescent components
-                H_[i * n_ + j] = (kz2 > 0) ? std::polar(1.0, z * std::sqrt(kz2)) : cdouble(0.0);
+                bool inBand = std::abs(fj * df) <= fLimit && std::abs(fi * df) <= fLimit;
+                // drop evanescent and out-of-band components
+                H_[i * n_ + j] = (kz2 > 0 && inBand) ? std::polar(1.0, z * std::sqrt(kz2)) : cdouble(0.0);
             }
         }
         lastZ_ = z;

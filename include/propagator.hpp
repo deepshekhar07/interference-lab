@@ -4,6 +4,7 @@
 
 // Free-space propagation by the angular spectrum method:
 //   E(z) = IFFT( FFT(E(0)) * exp(i z sqrt(k^2 - kx^2 - ky^2)) )
+// H is band-limited to avoid aliasing over long distances.
 // FFTW plans and the transfer function are built once and reused.
 class Propagator
 {
