@@ -46,3 +46,7 @@ enable_testing()
 add_executable(test_gaussian tests/test_gaussian.cpp)
 target_link_libraries(test_gaussian PRIVATE optics_core)
 add_test(NAME gaussian_beam_spreading COMMAND test_gaussian)
+
+add_executable(test_airy tests/test_airy.cpp)
+target_link_libraries(test_airy PRIVATE optics_core)
+add_test(NAME airy_disk COMMAND test_airy)
